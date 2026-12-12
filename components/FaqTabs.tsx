@@ -51,17 +51,21 @@ export default function FaqTabs() {
         })}
       </div>
 
-      <div
-        role="tabpanel"
-        id={`faq-panel-${activeTab}`}
-        aria-labelledby={`faq-tab-${activeTab}`}
-        className="[&>div]:border-t-0"
-      >
-        <FaqAccordion
-          key={activeTab}
-          items={activeTab === "xelate" ? xelateFaq : nepsolFaq}
-        />
-      </div>
+      {/* Both panels are always in the HTML (so every answer is crawlable and
+          each tab's aria-controls points at a real element); the inactive
+          one is hidden with the `hidden` attribute. */}
+      {tabs.map((t) => (
+        <div
+          key={t.id}
+          role="tabpanel"
+          id={`faq-panel-${t.id}`}
+          aria-labelledby={`faq-tab-${t.id}`}
+          hidden={activeTab !== t.id}
+          className="[&>div]:border-t-0"
+        >
+          <FaqAccordion items={t.id === "xelate" ? xelateFaq : nepsolFaq} />
+        </div>
+      ))}
 
       {/* Disclaimer */}
       <p className="mt-10 text-sm leading-relaxed text-muted">

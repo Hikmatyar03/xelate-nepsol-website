@@ -86,7 +86,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen((o) => !o)}
               aria-label="Toggle mobile menu"
               aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
+              aria-controls={mobileOpen ? "mobile-menu" : undefined}
               className="md:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center text-paper"
             >
               <span className="sr-only">Menu</span>
