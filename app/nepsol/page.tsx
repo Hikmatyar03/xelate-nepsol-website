@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import OrderForm from "@/components/OrderForm";
+import { nepsolFaq } from "@/lib/faqs";
 import ProductSubNav from "@/components/ProductSubNav";
 import MobileBuyBar from "@/components/MobileBuyBar";
 import { nepsolPrice, nepsolVariants } from "@/lib/products";
@@ -75,32 +76,6 @@ const steps = [
   },
 ];
 
-const nepsolFaq = [
-  {
-    q: "What is Nepsol used for?",
-    a: "Nepsol is a sachet-based formula effective in relief from kidney stones, including renal tubular acidosis (RTA) with calcium stones, hypocitraturic calcium oxalate nephrolithiasis, and uric acid lithiasis with or without calcium stones.",
-  },
-  {
-    q: "How do I take Nepsol?",
-    a: "Mix the contents of one sachet in a glass of water and use immediately. Use one to two sachets daily, or as directed by your physician.",
-  },
-  {
-    q: "Can I store a mixed sachet for later?",
-    a: "No — once mixed, use immediately. Do not store an open sachet.",
-  },
-  {
-    q: "Does Nepsol help with UTIs?",
-    a: "Nepsol is formulated to provide relief from UTI symptoms, reduce the risk of recurrent UTIs, and ease the burning sensation during urination.",
-  },
-  {
-    q: "Is Nepsol registered/approved?",
-    a: "Yes — Drap En. No: 00636, manufactured by Silvia Laboratories.",
-  },
-  {
-    q: "Where do I store Nepsol sachets?",
-    a: "In a cool, dry place below 30°C, out of reach of children.",
-  },
-];
 
 export default function NepsolPage() {
   return (

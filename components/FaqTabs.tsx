@@ -2,54 +2,8 @@
 
 import { useState } from "react";
 import FaqAccordion from "@/components/FaqAccordion";
+import { xelateFaq, nepsolFaq } from "@/lib/faqs";
 
-const xelateFaqs = [
-  {
-    q: "What is Xelate?",
-    a: "Xelate is an advanced kidney health support supplement, enriched with essential nutrients to support kidney health and general well-being.",
-  },
-  {
-    q: "How many capsules are in a bottle?",
-    a: "Each bottle contains 30 capsules — a full month's supply.",
-  },
-  {
-    q: "Who should take Xelate?",
-    a: "[[Placeholder — awaiting client / physician input before publishing]]",
-    isPlaceholder: true,
-  },
-  {
-    q: "Are there any side effects?",
-    a: "[[Placeholder — awaiting client / physician input before publishing]]",
-    isPlaceholder: true,
-  },
-];
-
-const nepsolFaqs = [
-  {
-    q: "What is Nepsol used for?",
-    a: "Nepsol is a sachet-based formula effective in relief from kidney stones, including renal tubular acidosis (RTA) with calcium stones, hypocitraturic calcium oxalate nephrolithiasis, and uric acid lithiasis with or without calcium stones.",
-  },
-  {
-    q: "How do I take Nepsol?",
-    a: "Mix the contents of one sachet in a glass of water and use immediately. Use one to two sachets daily, or as directed by your physician.",
-  },
-  {
-    q: "Can I store a mixed sachet for later?",
-    a: "No — once mixed, use immediately. Do not store an open sachet.",
-  },
-  {
-    q: "Does Nepsol help with UTIs?",
-    a: "Nepsol is formulated to provide relief from UTI symptoms, reduce the risk of recurrent UTIs, and ease the burning sensation during urination.",
-  },
-  {
-    q: "Is Nepsol registered/approved?",
-    a: "Yes — Drap En. No: 00636, manufactured by Silvia Laboratories.",
-  },
-  {
-    q: "Where do I store Nepsol sachets?",
-    a: "In a cool, dry place below 30°C, out of reach of children.",
-  },
-];
 
 export default function FaqTabs() {
   const [activeTab, setActiveTab] = useState<"xelate" | "nepsol">("xelate");
@@ -101,11 +55,11 @@ export default function FaqTabs() {
         role="tabpanel"
         id={`faq-panel-${activeTab}`}
         aria-labelledby={`faq-tab-${activeTab}`}
-        className="mt-2"
+        className="[&>div]:border-t-0"
       >
         <FaqAccordion
           key={activeTab}
-          items={activeTab === "xelate" ? xelateFaqs : nepsolFaqs}
+          items={activeTab === "xelate" ? xelateFaq : nepsolFaq}
         />
       </div>
 
