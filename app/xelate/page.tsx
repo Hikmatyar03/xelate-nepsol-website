@@ -6,6 +6,10 @@ import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import OrderForm from "@/components/OrderForm";
 import { xelateFaq } from "@/lib/faqs";
+import JsonLd from "@/components/JsonLd";
+import { xelateProductLd, faqPageLd } from "@/lib/structured-data";
+import DeliveryReturns from "@/components/DeliveryReturns";
+import Reviews from "@/components/Reviews";
 import ProductSubNav from "@/components/ProductSubNav";
 import MobileBuyBar from "@/components/MobileBuyBar";
 import { xelateVariants, formatRs } from "@/lib/products";
@@ -226,10 +230,11 @@ export default function XelatePage() {
                 <p className="mt-4 text-base text-muted">
                   Cash on Delivery · Direct order confirmation via WhatsApp
                 </p>
+                <DeliveryReturns className="mt-8 max-w-md" />
                 <div className="mt-10 hidden h-64 w-40 lg:block">
                   <Image
                     src="/images/xelate-shot.webp"
-                    alt=""
+                    alt="Xelate bottle, 30 capsules"
                     width={657}
                     height={1039}
                     sizes="160px"
@@ -251,6 +256,8 @@ export default function XelatePage() {
             </div>
           </div>
         </section>
+
+        <Reviews product="xelate" />
 
         {/* ============================================
             FAQ
@@ -278,6 +285,8 @@ export default function XelatePage() {
 
       <Footer />
       <MobileBuyBar />
+      <JsonLd data={xelateProductLd()} />
+      <JsonLd data={faqPageLd(xelateFaq)} />
     </>
   );
 }

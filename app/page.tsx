@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -5,7 +6,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import HeroFilm from "@/components/HeroFilm";
+import Reviews from "@/components/Reviews";
 import { xelateVariants, nepsolPrice, formatRs } from "@/lib/products";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /* ---------- Trust signals (existing copy) ---------- */
 const trustBadges = [
@@ -61,7 +67,7 @@ const products = [
     imageW: 657,
     imageH: 1039,
     thumb: "/images/xelate-cutout.webp",
-    alt: "Xelate kidney health capsules bottle",
+    alt: "Xelate bottle, 30 capsules",
     href: "/xelate",
     buyHref: "/xelate#buy",
     orderLabel: "Order Xelate",
@@ -76,7 +82,7 @@ const products = [
     imageW: 1019,
     imageH: 1308,
     thumb: "/images/nepsol-pack.webp",
-    alt: "Nepsol kidney stone relief sachets carton",
+    alt: "Nepsol carton, 10 sachets",
     href: "/nepsol",
     buyHref: "/nepsol#buy",
     orderLabel: "Order Nepsol",
@@ -218,7 +224,7 @@ export default function HomePage() {
                   >
                     <Image
                       src={p.image}
-                      alt=""
+                      alt={p.alt}
                       width={p.imageW}
                       height={p.imageH}
                       sizes="(min-width: 768px) 30vw, 70vw"
@@ -295,6 +301,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Reviews />
+
         {/* ============================================
             FAQ TEASER
             ============================================ */}
@@ -338,7 +346,7 @@ export default function HomePage() {
                 <div className="relative h-28 w-20 flex-shrink-0 sm:h-36 sm:w-24">
                   <Image
                     src={p.thumb}
-                    alt=""
+                    alt={p.alt}
                     fill
                     sizes="96px"
                     className="object-contain transition-transform duration-500 motion-safe:group-hover:-translate-y-1"

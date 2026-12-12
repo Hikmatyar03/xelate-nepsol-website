@@ -3,14 +3,18 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import FaqTabs from "@/components/FaqTabs";
+import JsonLd from "@/components/JsonLd";
+import { faqPageLd } from "@/lib/structured-data";
+import { xelateFaq, nepsolFaq, type FaqItem } from "@/lib/faqs";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
     "Frequently asked questions about Xelate kidney health capsules and Nepsol kidney stone relief sachets — ingredients, usage, dosage, shipping, and more.",
+  alternates: { canonical: "/faq" },
 };
 
-const generalFaqs = [
+const generalFaqs: FaqItem[] = [
   {
     q: "How does shipping work?",
     a: "Orders will be shipped via courier services.",
@@ -70,6 +74,7 @@ export default function FaqPage() {
       </main>
 
       <Footer />
+      <JsonLd data={faqPageLd([...generalFaqs, ...xelateFaq, ...nepsolFaq])} />
     </>
   );
 }

@@ -1,14 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
-
-interface FaqItem {
-  q: string;
-  a: string;
-  isPlaceholder?: boolean;
-}
+import type { FaqItem } from "@/lib/faqs";
 
 interface FaqAccordionProps {
   items: FaqItem[];
@@ -18,23 +12,25 @@ interface FaqAccordionProps {
   tone?: "light" | "dark";
 }
 
+/**
+ * Every answer is always in the HTML (crawlers and no-JS readers get it).
+ * Closed answers collapse with a CSS grid-rows transition and are made
+ * `inert`, so they are hidden from assistive tech and can't take focus.
+ */
 export default function FaqAccordion({ items, tone = "light" }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const reduce = useReducedMotion();
   const baseId = useId();
   const dark = tone === "dark";
+  const rule = dark ? "border-[var(--line-dark)]" : "border-[rgba(14,31,26,0.18)]";
 
   return (
-    <div className={`border-t ${dark ? "border-[var(--line-dark)]" : "border-[rgba(14,31,26,0.18)]"}`}>
+    <div className={`border-t ${rule}`}>
       {items.map((item, i) => {
         const isOpen = openIndex === i;
         const btnId = `${baseId}-q-${i}`;
         const panelId = `${baseId}-a-${i}`;
         return (
-          <div
-            key={item.q}
-            className={`border-b ${dark ? "border-[var(--line-dark)]" : "border-[rgba(14,31,26,0.18)]"}`}
-          >
+          <div key={item.q} className={`border-b ${rule}`}>
             <h3 className="m-0 font-sans tracking-normal">
               <button
                 id={btnId}
@@ -62,36 +58,32 @@ export default function FaqAccordion({ items, tone = "light" }: FaqAccordionProp
                   }`}
                 >
                   <Plus
-                    className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+                    className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? "rotate-45" : ""}`}
                     strokeWidth={1.75}
                   />
                 </span>
               </button>
             </h3>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={btnId}
-                  key="content"
-                  initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-                  exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <p
+                  className={`max-w-[62ch] whitespace-pre-line pb-7 pr-12 text-base leading-relaxed ${
+                    item.isPlaceholder ? "italic" : ""
+                  } ${dark ? "text-paper/70" : "text-muted"}`}
                 >
-                  <p
-                    className={`max-w-[62ch] whitespace-pre-line pb-7 pr-12 text-base leading-relaxed ${
-                      item.isPlaceholder ? "italic" : ""
-                    } ${dark ? "text-paper/70" : "text-muted"}`}
-                  >
-                    {item.a}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  {item.a}
+                </p>
+              </div>
+            </div>
           </div>
         );
       })}

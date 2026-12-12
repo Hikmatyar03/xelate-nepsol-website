@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { xelateDescription } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Xelate — Advanced Kidney Health Support",
-  description:
-    "Xelate is a 30/75 capsule kidney health supplement enriched with essential nutrients to support kidney health and general well-being.",
+  description: xelateDescription,
+  alternates: { canonical: "/xelate" },
 };
 
 export default function XelateLayout({ children }: { children: React.ReactNode }) {

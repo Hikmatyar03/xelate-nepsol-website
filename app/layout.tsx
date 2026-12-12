@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { organizationLd } from "@/lib/structured-data";
 
 // Self-hosted variable fonts (brand system: Montserrat + Inter).
 // Replaces the render-blocking third-party stylesheet the site used before.
@@ -19,7 +22,7 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://xelate-nepsol-website.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Xelate & Nepsol — Kidney Health Solutions",
     template: "%s | Xelate & Nepsol",
@@ -77,6 +80,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <JsonLd data={organizationLd()} />
       </body>
     </html>
   );
