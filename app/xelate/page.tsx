@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import OrderForm from "@/components/OrderForm";
+import { xelateFaq } from "@/lib/faqs";
 import ProductSubNav from "@/components/ProductSubNav";
 import MobileBuyBar from "@/components/MobileBuyBar";
 import { xelateVariants, formatRs } from "@/lib/products";
@@ -51,29 +52,6 @@ const steps = [
   },
 ];
 
-const xelateFaq = [
-  {
-    q: "What is Xelate?",
-    a: "Xelate is an advanced kidney health support supplement, enriched with essential nutrients to support kidney health and to break kidney stone and prevent the recurrence of kidney stone.",
-  },
-  {
-    q: "How many capsules are in a bottle?",
-    a: "Each bottle contains 30 or 75 capsules, a full month's supply.",
-  },
-  {
-    q: "Who should take Xelate?",
-    a: `1. People with kidney stones
-        2. People suffering from recurrence of kidney stones
-        3. People who want to avoid surgery
-        4. People with high creatinine
-        5. Patients with low EGFR
-        6. For wellbeing and stronger kidneys`,
-  },
-  {
-    q: "Are there any side effects?",
-    a: "It may increase the patient's thirst, causing them want to drink more water.",
-  },
-];
 
 export default function XelatePage() {
   return (

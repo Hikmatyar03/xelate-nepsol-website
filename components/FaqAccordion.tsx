@@ -53,15 +53,18 @@ export default function FaqAccordion({ items, tone = "light" }: FaqAccordionProp
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-[var(--radius)] border transition-[transform,background-color,color] duration-300 ${
+                  className={`mt-0.5 inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-[var(--radius)] border transition-[background-color,color] duration-200 ${
                     isOpen
-                      ? "rotate-45 border-forest bg-forest text-paper"
+                      ? "border-forest bg-forest text-paper"
                       : dark
                         ? "border-[var(--line-dark)] text-paper"
                         : "border-[rgba(14,31,26,0.2)] text-forest"
                   }`}
                 >
-                  <Plus className="h-4 w-4" strokeWidth={1.75} />
+                  <Plus
+                    className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+                    strokeWidth={1.75}
+                  />
                 </span>
               </button>
             </h3>
