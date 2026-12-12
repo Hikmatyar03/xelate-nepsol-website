@@ -48,7 +48,7 @@ const trustBadges = [
   },
   {
     icon: Pill,
-    label: "30 Capsules · 10 Sachets",
+    label: "30/75 Capsules · 10 Sachets",
     sub: "Two targeted formulas",
   },
   {
@@ -64,21 +64,21 @@ const statCards = [
     icon: Activity,
     stat: "2",
     unit: "Kidneys",
-    desc: "Filter your entire blood supply roughly 40 times per day — vital organs with an enormous continuous workload.",
+    desc: "Your kidneys filter your blood up to 25 times a day. These vital organs work continuously to remove waste products and excess water while maintaining the body's chemical balance.",
     borderColor: "var(--xelate-blue)",
   },
   {
     icon: Droplets,
     stat: "180 L",
     unit: "Daily Filtration",
-    desc: "Your kidneys process approximately 180 litres of blood daily, regulating body hydration and removing metabolic waste.",
+    desc: "Your kidneys filter approximately 180 litres of fluid from your blood daily, regulating hydration, maintaining electrolyte balance and removing metabolic waste.",
     borderColor: "var(--xelate-blue)",
   },
   {
     icon: Users,
     stat: "1 in 10",
     unit: "Adults Affected",
-    desc: "Roughly one in ten adults will experience urinary tract complaints or kidney stones during their lifetime.",
+    desc: "Approximately 1 in 10 adults may develop kidney stones during their lifetime, making urinary stone disease a common health concern.",
     borderColor: "var(--nepsol-green)",
   },
 ];
@@ -87,7 +87,7 @@ const statCards = [
 const faqTeaser = [
   {
     q: "What is Xelate?",
-    a: "Xelate is an advanced kidney health support supplement — 30 capsules per bottle — formulated to support healthy kidney function and general well-being.",
+    a: "Xelate is an advanced kidney health support supplement, enriched with essential nutrients to support kidney health and to break kidney stone and prevent the recurrence of kidney stone.",
   },
   {
     q: "What is Nepsol used for?",
@@ -106,7 +106,7 @@ export default function HomePage() {
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    v.play().catch(() => {});
+    v.play().catch(() => { });
   }, []);
 
   return (
@@ -128,9 +128,8 @@ export default function HomePage() {
             preload="auto"
             poster="/images/xelate-bottle.jpeg"
             onLoadedData={() => setVideoLoaded(true)}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-              videoLoaded ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${videoLoaded ? "opacity-100" : "opacity-0"
+              }`}
           >
             <source src="/videos/product-animation.mp4" type="video/mp4" />
           </video>
@@ -266,7 +265,7 @@ export default function HomePage() {
                         backgroundColor: "rgba(156,43,58,0.1)",
                       }}
                     >
-                      Capsules · 30 per bottle
+                      Capsules · 30/75 per bottle
                     </div>
                     <h3
                       className="text-2xl sm:text-3xl font-display font-semibold mb-2"

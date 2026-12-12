@@ -97,7 +97,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm" style={{ color: "var(--text-muted)" }}>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-stone-400 flex-shrink-0" />
-                <span>[Phone / WhatsApp — placeholder]</span>
+                <span>[Phone / WhatsApp — 03375101054]</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-stone-400 flex-shrink-0" />
@@ -119,7 +119,7 @@ export default function Footer() {
               <p className="font-semibold mb-1 text-stone-600">
                 Nepsol — Drap En. No: 00636
               </p>
-              <p>Manufactured by Silvia Laboratories.</p>
+              <p>Manufactured by Fidelity Pharma.</p>
             </div>
           </div>
         </div>

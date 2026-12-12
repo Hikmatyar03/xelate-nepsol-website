@@ -62,44 +62,47 @@ const subNavLinks = [
 const benefitCards = [
   {
     icon: HeartPulse,
-    title: "Everyday Kidney Support",
-    desc: "Formulated to support healthy kidney function as part of your daily routine.",
+    title: "Supports Kidney Health",
+    desc: "Xelate cap helps the filtration process of kidneys by clearing Stones , Gravels And other waiste products",
   },
   {
     icon: Sparkles,
-    title: "General Well-Being",
-    desc: "Enriched to support overall wellness, not just one system in isolation.",
+    title: "Painless Elimination:",
+    desc: "In most cases, patients do not experience pain or discomfort during stone expulsion, as the stones are dissolved before they are passed.",
   },
   {
     icon: CalendarCheck,
-    title: "Simple, Consistent Routine",
-    desc: "One bottle, 30 capsules — a full month of consistent support.",
+    title: "Restores Healthy Filtration",
+    desc: "Xelate helps support and clear the renal filtration process, promoting smooth urinary flow, maintaining clean and healthy kidneys, and supporting the overall health of the urinary tract.",
   },
   {
     icon: CheckCircle2,
-    title: "Made to Fit Your Day",
-    desc: "Designed to slot into an existing routine without complication.",
+    title: "Dissolves Stone Forming Compounds",
+    desc: "Xelate helps break down the molecular structure of kidney stones, gradually dissolving them into smaller particles that are then naturally eliminated from the body through urination.",
   },
 ];
-
 const xelateFaq = [
   {
     q: "What is Xelate?",
-    a: "Xelate is an advanced kidney health support supplement, enriched with essential nutrients to support kidney health and general well-being.",
+    a: "Xelate is an advanced kidney health support supplement, enriched with essential nutrients to support kidney health and to break kidney stone and prevent the recurrence of kidney stone.",
   },
   {
     q: "How many capsules are in a bottle?",
-    a: "Each bottle contains 30 capsules — a full month's supply.",
+    a: "Each bottle contains 30 or 75 capsules, a full month's supply.",
   },
   {
     q: "Who should take Xelate?",
-    a: "[[Placeholder — awaiting client / physician input before publishing]]",
-    isPlaceholder: true,
+    a: `1. People with kidney stones
+        2. People suffering from recurrence of kidney stones
+        3. People who want to avoid surgery
+        4. People with high creatinine
+        5. Patients with low EGFR
+        6. For wellbeing and stronger kidneys`
   },
   {
     q: "Are there any side effects?",
-    a: "[[Placeholder — awaiting client / physician input before publishing]]",
-    isPlaceholder: true,
+    a: "It may increase the patient's thirst, causing them want to drink more water.",
+
   },
 ];
 
@@ -187,14 +190,14 @@ export default function XelatePage() {
               className="text-4xl md:text-5xl lg:text-6xl font-display font-semibold leading-[1.05] tracking-tight mb-4"
               style={{ color: "var(--xelate-ink)" }}
             >
-              Advanced Support,<br />
-              <span style={{ color: "var(--xelate-red)" }}>Every Single Day</span>
+              Xelate<br />
+              <span style={{ color: "var(--xelate-red)" }}>The Kidney Stone Breaker</span>
             </h1>
             <p
               className="text-lg leading-relaxed mb-6"
               style={{ color: "var(--text-muted)" }}
             >
-              30 capsules formulated to support kidney health and everyday well-being.
+              30/75 capsules formulated to support kidney health, prevents recurrence of kidney stones and everyday well-being.
             </p>
             <div
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl mb-8 font-semibold text-lg"
@@ -403,13 +406,13 @@ export default function XelatePage() {
               {/* Total strip */}
               <div className="px-6 sm:px-8 py-4 bg-stone-50/80 border-t-2 border-stone-300/70 flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Total per capsule
+
                 </span>
                 <span
                   className="text-sm font-bold tabular-nums"
                   style={{ color: "var(--xelate-ink)" }}
                 >
-                  792.07 mg
+
                 </span>
               </div>
             </div>

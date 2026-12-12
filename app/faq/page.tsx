@@ -13,19 +13,15 @@ export const metadata: Metadata = {
 const generalFaqs = [
   {
     q: "How does shipping work?",
-    a: "[[Placeholder — shipping policy to be confirmed by client before official launch. Orders will be shipped via nationwide courier services.]]",
-    isPlaceholder: true,
+    a: "Orders will be shipped via courier services.",
+
   },
   {
     q: "What is your returns policy?",
-    a: "[[Placeholder — returns policy to be confirmed by client before official launch. Typically, sealed products in original packaging are eligible for return within a specified period.]]",
-    isPlaceholder: true,
+    a: "No return policy",
+
   },
-  {
-    q: "How does Cash on Delivery (COD) work?",
-    a: "[[Placeholder — COD policy to be confirmed by client before official launch. With COD, you place your order online and pay cash to the courier upon parcel delivery with no advance payment required.]]",
-    isPlaceholder: true,
-  },
+
 ];
 
 export default function FaqPage() {
