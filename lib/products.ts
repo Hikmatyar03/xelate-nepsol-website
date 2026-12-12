@@ -28,4 +28,14 @@ export const supportPhone = "03375101054";
 export const whatsappNumber = "923375101054";
 export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
+/** Support email. Leave empty until the real address is confirmed;
+ *  the email option in the bulk-order notice appears once it is set. */
+export const supportEmail = "";
+
+/** Office / distribution address */
+export const officeAddress = "Plot # 38/B Gadap Town District Malir, Karachi";
+
+/** Largest quantity that can be ordered online; above this, customers enquire */
+export const maxOrderQuantity = 5;
+
 export const formatRs = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
