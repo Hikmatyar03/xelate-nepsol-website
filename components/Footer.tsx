@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import Logo from "@/components/Logo";
+import { supportPhone, whatsappUrl } from "@/lib/products";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -23,7 +24,7 @@ export default function Footer() {
               Two precision-formulated kidney health products, made to support your urinary system from daily wellness to targeted stone relief.
             </p>
             <a
-              href="https://wa.me/"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp Support"
@@ -57,7 +58,15 @@ export default function Footer() {
             <ul className="mt-5 space-y-3.5 text-sm text-paper/75">
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-sage" aria-hidden="true" />
-                <span>[Phone / WhatsApp — 03375101054]</span>
+                <span>
+                  Phone / WhatsApp:{" "}
+                  <a
+                    href={`tel:+92${supportPhone.slice(1)}`}
+                    className="font-medium text-paper underline-offset-4 hover:underline"
+                  >
+                    {supportPhone}
+                  </a>
+                </span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 flex-shrink-0 text-sage" aria-hidden="true" />

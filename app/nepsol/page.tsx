@@ -148,10 +148,10 @@ export default function NepsolPage() {
             <div className="order-1 lg:order-2 lg:col-span-6">
               <div className="stage flex aspect-[5/4] items-center justify-center sm:aspect-[4/3] lg:aspect-[5/6]">
                 <Image
-                  src="/images/nepsol-cutout.webp"
+                  src="/images/nepsol-pack.webp"
                   alt="Nepsol Kidney Stone Relief Sachets — 10 Sachets per carton"
-                  width={620}
-                  height={981}
+                  width={801}
+                  height={1090}
                   preload
                   sizes="(min-width: 1024px) 28vw, 50vw"
                   className="product-shot h-[76%] w-auto object-contain"
@@ -326,10 +326,10 @@ export default function NepsolPage() {
                 </p>
                 <div className="mt-10 hidden h-64 w-44 lg:block">
                   <Image
-                    src="/images/nepsol-cutout.webp"
+                    src="/images/nepsol-pack.webp"
                     alt=""
-                    width={620}
-                    height={981}
+                    width={801}
+                    height={1090}
                     sizes="176px"
                     className="product-shot h-full w-auto object-contain"
                   />

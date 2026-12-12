@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Minus, Plus, MessageSquare } from "lucide-react";
+import { whatsappUrl } from "@/lib/products";
 
 // ─────────────────────────────────────────────
 // Product variant definition
@@ -76,7 +77,7 @@ export default function OrderForm({
     // Guard: variant must be selected when variants are defined
     if (hasVariants && !selectedVariant) return;
     if (!form.name || !form.phone || !form.address) return;
-    const waUrl = `https://wa.me/?text=${buildWhatsAppMessage()}`;
+    const waUrl = `${whatsappUrl}?text=${buildWhatsAppMessage()}`;
     window.open(waUrl, "_blank");
     setSubmitted(true);
   };
