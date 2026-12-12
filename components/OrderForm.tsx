@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Minus, Plus, MessageSquare, Package, ChevronRight } from "lucide-react";
+import { Check, Minus, Plus, MessageSquare } from "lucide-react";
 
 // ─────────────────────────────────────────────
 // Product variant definition
@@ -26,7 +26,10 @@ interface OrderFormProps {
 
 export default function OrderForm({
   productName,
-  primaryColor,
+  // Colour props are kept for API stability; the form now uses the
+  // brand palette from globals.css so both products look like one company.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  primaryColor: _primaryColor,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   secondaryColor: _secondaryColor,
   variants,
@@ -81,33 +84,19 @@ export default function OrderForm({
   // ── Success screen ──────────────────────────
   if (submitted) {
     return (
-      <div
-        className="glass-card text-center p-8 sm:p-10"
-        style={{ borderColor: `${primaryColor}40` }}
-      >
-        <div
-          className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
-          style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
-        >
-          <CheckCircle2 className="w-8 h-8" />
+      <div className="py-6 text-center sm:py-10" role="status" aria-live="polite">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[var(--radius)] bg-forest text-paper">
+          <Check className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
         </div>
-        <h3
-          className="font-display font-semibold text-2xl mb-2 tracking-tight"
-          style={{ color: primaryColor }}
-        >
-          Order Details Sent!
-        </h3>
-        <p
-          className="text-base max-w-md mx-auto leading-relaxed"
-          style={{ color: "var(--text-muted)" }}
-        >
+        <h3 className="display-m text-ink">Order Details Sent!</h3>
+        <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-muted">
           WhatsApp has opened with your order summary pre-filled. Please tap
           send to confirm your order directly with our customer support team.
         </p>
         <button
+          type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-6 text-sm font-semibold underline underline-offset-4"
-          style={{ color: "var(--text-muted)" }}
+          className="text-link mt-6"
         >
           Place another order
         </button>
@@ -115,16 +104,18 @@ export default function OrderForm({
     );
   }
 
-  return (
-    <form onSubmit={handleCOD} className="space-y-5">
+  const productLine = selectedVariant
+    ? `${productName.split("(")[0].trim()} (${selectedVariant.label})`
+    : productName;
 
-      {/* ── VARIANT SELECTOR (only when variants are provided) ── */}
-      {hasVariants && (
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider mb-3 text-stone-600">
-            Select Package
-          </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  return (
+    <form onSubmit={handleCOD} className="space-y-7">
+
+      {/* ── VARIANT SELECTOR (only when there is a real choice to make) ── */}
+      {hasVariants && variants!.length > 1 && (
+        <fieldset>
+          <legend className="field-label">Select Package</legend>
+          <div className="grid grid-cols-2 gap-3">
             {variants!.map((v) => {
               const isSelected = selectedVariant?.id === v.id;
               return (
@@ -132,147 +123,93 @@ export default function OrderForm({
                   key={v.id}
                   type="button"
                   onClick={() => setSelectedVariant(v)}
-                  className="relative text-left rounded-2xl p-4 border-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2"
-                  style={{
-                    borderColor: isSelected ? primaryColor : "rgba(0,0,0,0.1)",
-                    backgroundColor: isSelected
-                      ? `${primaryColor}08`
-                      : "rgba(255,255,255,0.6)",
-                    boxShadow: isSelected
-                      ? `0 0 0 1px ${primaryColor}40, 0 4px 20px ${primaryColor}18`
-                      : "0 1px 4px rgba(0,0,0,0.06)",
-                  }}
                   aria-pressed={isSelected}
+                  className={`relative rounded-[var(--radius)] border p-4 text-left transition-[border-color,background-color,box-shadow] duration-150 sm:p-5 ${
+                    isSelected
+                      ? "border-forest bg-[rgba(118,167,149,0.12)] shadow-[inset_0_0_0_1px_var(--forest)]"
+                      : "border-[rgba(14,31,26,0.22)] bg-white hover:border-[rgba(14,31,26,0.45)]"
+                  }`}
                 >
-                  {/* Selected check badge */}
-                  {isSelected && (
-                    <span
-                      className="absolute top-3 right-3 w-5 h-5 rounded-full flex items-center justify-center"
-                      style={{ backgroundColor: primaryColor }}
-                      aria-hidden="true"
-                    >
-                      <ChevronRight className="w-3 h-3 text-white rotate-90" />
-                    </span>
-                  )}
-
-                  {/* Package icon */}
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center mb-3"
-                    style={{
-                      backgroundColor: isSelected
-                        ? `${primaryColor}15`
-                        : "rgba(0,0,0,0.05)",
-                      color: isSelected ? primaryColor : "var(--text-muted)",
-                    }}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-[var(--radius)] border ${
+                      isSelected ? "border-forest bg-forest text-paper" : "border-[rgba(14,31,26,0.3)] bg-white"
+                    }`}
                   >
-                    <Package className="w-5 h-5" />
-                  </div>
-
-                  {/* Label */}
-                  <p
-                    className="font-display font-semibold text-base leading-tight mb-1"
-                    style={{
-                      color: isSelected ? primaryColor : "var(--xelate-ink)",
-                    }}
-                  >
+                    {isSelected && <Check className="h-3.5 w-3.5" strokeWidth={2.5} />}
+                  </span>
+                  <span className="block pr-6 font-display text-base font-semibold leading-tight text-ink sm:text-lg">
                     {v.label}
-                  </p>
-
-                  {/* Price */}
-                  <p
-                    className="font-semibold text-lg tabular-nums"
-                    style={{
-                      color: isSelected ? primaryColor : "var(--text-muted)",
-                    }}
-                  >
+                  </span>
+                  <span className="mt-2 block text-[0.9375rem] font-semibold text-forest tabular">
                     Rs.&nbsp;{v.pricePerUnit.toLocaleString("en-PK")}
-                    <span className="text-xs font-normal ml-1">/ pack</span>
-                  </p>
+                    <span className="ml-1 text-xs font-normal text-muted">/ pack</span>
+                  </span>
                 </button>
               );
             })}
           </div>
-        </div>
+        </fieldset>
       )}
 
       {/* ── QUANTITY STEPPER ── */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-stone-600">
-          Select Quantity
-        </label>
-        <div className="flex items-center gap-3">
+        <span className="field-label" id="qty-label">Select Quantity</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div
-            className="inline-flex items-center rounded-xl p-1 border bg-white/60"
-            style={{ borderColor: "rgba(0, 0, 0, 0.1)" }}
+            role="group"
+            aria-labelledby="qty-label"
+            className="inline-flex items-center rounded-[var(--radius)] border border-[rgba(14,31,26,0.22)] bg-white"
           >
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="w-10 h-10 rounded-lg flex items-center justify-center font-bold transition-all hover:bg-black/5 active:scale-95 text-stone-700"
+              className="flex h-12 w-12 items-center justify-center text-ink transition-colors hover:bg-mist disabled:opacity-40"
               aria-label="Decrease quantity"
+              disabled={quantity <= 1}
             >
-              <Minus className="w-4 h-4" />
+              <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
-            <span className="w-12 text-center font-bold text-lg font-display tabular-nums text-stone-900">
+            <span
+              className="w-12 text-center font-display text-lg font-semibold text-ink tabular"
+              aria-live="polite"
+            >
               {quantity}
             </span>
             <button
               type="button"
               onClick={() => setQuantity((q) => q + 1)}
-              className="w-10 h-10 rounded-lg flex items-center justify-center font-bold transition-all hover:bg-black/5 active:scale-95 text-stone-700"
+              className="flex h-12 w-12 items-center justify-center text-ink transition-colors hover:bg-mist"
               aria-label="Increase quantity"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-          <span className="text-sm font-medium text-stone-600">
-            ×&nbsp;
-            {selectedVariant
-              ? `${productName.split("(")[0].trim()} (${selectedVariant.label})`
-              : productName}
+          <span className="text-sm text-muted">
+            ×&nbsp;{productLine}
           </span>
         </div>
       </div>
 
       {/* ── PRICE SUMMARY ROW ── */}
-      <div
-        className="rounded-xl border overflow-hidden"
-        style={{ borderColor: `${primaryColor}20` }}
-      >
-        {/* Per-unit row */}
-        <div
-          className="flex items-center justify-between py-3 px-4"
-          style={{ backgroundColor: `${primaryColor}06` }}
-        >
-          <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+      <div className="border-y border-[rgba(14,31,26,0.18)]">
+        <div className="flex items-center justify-between py-3.5">
+          <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
             Price per pack
           </span>
-          <span
-            className="font-display font-semibold text-lg tabular-nums"
-            style={{ color: primaryColor }}
-          >
+          <span className="font-display text-lg font-semibold text-ink tabular">
             {selectedVariant
               ? `Rs. ${selectedVariant.pricePerUnit.toLocaleString("en-PK")}`
               : "[PRICE — Coming Soon]"}
           </span>
         </div>
 
-        {/* Total row — only shown when variant selected AND qty > 1 */}
         {totalPrice !== null && quantity > 1 && (
-          <div
-            className="flex items-center justify-between py-2.5 px-4 border-t"
-            style={{
-              borderColor: `${primaryColor}15`,
-              backgroundColor: `${primaryColor}04`,
-            }}
-          >
-            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+          <div className="flex items-center justify-between border-t border-line py-3.5">
+            <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">
               Total ({quantity} packs)
             </span>
-            <span
-              className="font-display font-bold text-xl tabular-nums"
-              style={{ color: primaryColor }}
-            >
+            <span className="font-display text-xl font-semibold text-forest tabular">
               Rs.&nbsp;{totalPrice.toLocaleString("en-PK")}
             </span>
           </div>
@@ -281,10 +218,7 @@ export default function OrderForm({
 
       {/* ── FULL NAME ── */}
       <div>
-        <label
-          htmlFor="order-name"
-          className="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-stone-700"
-        >
+        <label htmlFor="order-name" className="field-label">
           Full Name *
         </label>
         <input
@@ -292,27 +226,17 @@ export default function OrderForm({
           type="text"
           name="name"
           required
+          autoComplete="name"
           value={form.name}
           onChange={handleChange}
           placeholder="e.g. Tariq Mehmood"
-          className="w-full glass-input"
-          onFocus={(e) => {
-            e.target.style.borderColor = primaryColor;
-            e.target.style.boxShadow = `0 0 0 2px ${primaryColor}30`;
-          }}
-          onBlur={(e) => {
-            e.target.style.borderColor = "rgba(0,0,0,0.1)";
-            e.target.style.boxShadow = "none";
-          }}
+          className="field"
         />
       </div>
 
       {/* ── PHONE ── */}
       <div>
-        <label
-          htmlFor="order-phone"
-          className="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-stone-700"
-        >
+        <label htmlFor="order-phone" className="field-label">
           Phone / WhatsApp *
         </label>
         <input
@@ -320,27 +244,18 @@ export default function OrderForm({
           type="tel"
           name="phone"
           required
+          autoComplete="tel"
+          inputMode="tel"
           value={form.phone}
           onChange={handleChange}
           placeholder="+92 3XX XXXXXXX"
-          className="w-full glass-input"
-          onFocus={(e) => {
-            e.target.style.borderColor = primaryColor;
-            e.target.style.boxShadow = `0 0 0 2px ${primaryColor}30`;
-          }}
-          onBlur={(e) => {
-            e.target.style.borderColor = "rgba(0,0,0,0.1)";
-            e.target.style.boxShadow = "none";
-          }}
+          className="field"
         />
       </div>
 
       {/* ── ADDRESS ── */}
       <div>
-        <label
-          htmlFor="order-address"
-          className="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-stone-700"
-        >
+        <label htmlFor="order-address" className="field-label">
           Delivery Address *
         </label>
         <textarea
@@ -348,49 +263,31 @@ export default function OrderForm({
           name="address"
           required
           rows={3}
+          autoComplete="street-address"
           value={form.address}
           onChange={handleChange}
           placeholder="House/Street, Area, City, Province"
-          className="w-full glass-textarea resize-none"
-          onFocus={(e) => {
-            e.target.style.borderColor = primaryColor;
-            e.target.style.boxShadow = `0 0 0 2px ${primaryColor}30`;
-          }}
-          onBlur={(e) => {
-            e.target.style.borderColor = "rgba(0,0,0,0.1)";
-            e.target.style.boxShadow = "none";
-          }}
+          className="field resize-none"
         />
       </div>
 
       {/* ── CTAs ── */}
-      <div className="flex flex-col sm:flex-row gap-3 pt-2">
-        <button
-          type="submit"
-          className="w-full sm:flex-1 py-3.5 px-7 rounded-xl font-semibold text-white text-sm transition-all duration-200 hover:opacity-95 hover:scale-[1.01] active:scale-[0.99] shadow-sm flex items-center justify-center gap-2"
-          style={{ backgroundColor: primaryColor }}
-        >
-          <MessageSquare className="w-4 h-4" />
+      <div className="flex flex-col gap-3 pt-1">
+        <button type="submit" className="btn btn-primary w-full !min-h-14 !text-base">
+          <MessageSquare aria-hidden="true" />
           <span>Place Order (Cash on Delivery)</span>
         </button>
         <button
           type="button"
           disabled
           title="Payment gateway coming soon"
-          className="w-full sm:flex-1 py-3.5 px-7 rounded-xl font-semibold text-sm transition-all duration-200 opacity-50 cursor-not-allowed border bg-transparent flex items-center justify-center"
-          style={{
-            borderColor: primaryColor,
-            color: primaryColor,
-          }}
+          className="btn btn-outline w-full"
         >
           Pay Online (Coming Soon)
         </button>
       </div>
 
-      <p
-        className="text-xs text-center pt-1"
-        style={{ color: "var(--text-muted-light)" }}
-      >
+      <p className="text-center text-xs text-muted">
         Submitting opens WhatsApp with your order details pre-formatted.
       </p>
     </form>

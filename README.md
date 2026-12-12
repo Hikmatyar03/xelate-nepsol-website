@@ -6,7 +6,7 @@ A premium dual-brand health product website for **Xelate** (advanced kidney heal
 
 | Route | Description |
 |---|---|
-| `/` | Home — video hero, product cards, trust bar, FAQ teaser |
+| `/` | Home — Rise Biosciences hero film, credentials strip, product line, kidney facts, FAQ teaser, order links |
 | `/xelate` | Xelate product page — benefits, ingredient placeholder, order form |
 | `/nepsol` | Nepsol product page — 4-pillar benefits, verbatim ingredient table, order form |
 | `/faq` | FAQ — general shipping FAQs + tabbed Xelate/Nepsol accordions |
@@ -16,15 +16,18 @@ A premium dual-brand health product website for **Xelate** (advanced kidney heal
 - **Framework:** Next.js 16 (App Router, Turbopack)
 - **Styling:** Tailwind CSS v4 with custom design tokens
 - **Animations:** Framer Motion
-- **Fonts:** Plus Jakarta Sans (display) + DM Sans (body)
+- **Fonts:** Montserrat (display) + Inter (body), self-hosted via `next/font/local`
 - **Order Flow:** COD form → WhatsApp pre-fill
 
-## 🎨 Design System
+## 🎨 Design System (Rise Biosciences)
 
-- **Xelate palette:** `#9C2B3A` red · `#045F9E` blue · `#1CA8D9` sky
-- **Nepsol palette:** `#0B5C30` forest · `#2B9E52` green · `#C6333B` red accent
-- **Glass panel system:** `backdrop-filter: blur(20px)` + radial bloom gradients
-- **Canvas:** `#F6F7F5` warm-white (never stark white)
+- **Palette:** Deep Forest `#123D35` · Sage `#76A795` · Mist `#E8EFEA` · Warm White `#F7F6F1`, with `#0A1F18` as the dark frame (nav, hero, footer)
+- **Type:** Montserrat 600 for headlines, Inter for body and UI
+- **Shape:** 2px radius on buttons and inputs, square panels and media, no decorative shadows
+- **Logo:** `public/brand/rise-logo.png` (transparent version of the supplied artwork), rendered by `components/Logo.tsx`
+- **Hero film:** the supplied GIF, transcoded to `public/hero/rise-hero.webm` / `.mp4` with still frames for first paint and reduced motion
+- **Product shots:** background-removed cutouts in `public/images/*-cutout.webp`
+- **Prices:** `lib/products.ts` is the single source for Xelate variants and the Nepsol price
 
 ## 🚀 Getting Started
 

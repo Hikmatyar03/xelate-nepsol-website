@@ -1,7 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
+// Self-hosted variable fonts (brand system: Montserrat + Inter).
+// Replaces the render-blocking third-party stylesheet the site used before.
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin-wght-normal.woff2",
+  variable: "--font-montserrat",
+  weight: "100 900",
+  display: "swap",
+});
+
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://xelate-nepsol-website.vercel.app"),
   title: {
     default: "Xelate & Nepsol — Kidney Health Solutions",
     template: "%s | Xelate & Nepsol",
@@ -17,12 +35,31 @@ export const metadata: Metadata = {
     "sachets",
     "capsules",
     "DRAP registered",
+    "Rise Biosciences",
   ],
   openGraph: {
     type: "website",
     siteName: "Xelate & Nepsol",
     locale: "en_PK",
+    images: [
+      {
+        url: "/hero/rise-hero-poster.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "Nepsol and Xelate by Rise Biosciences",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/hero/rise-hero-poster.jpg"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a1f18",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -31,15 +68,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=switzer@400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={`${montserrat.variable} ${inter.variable}`}>
+      <body className="antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

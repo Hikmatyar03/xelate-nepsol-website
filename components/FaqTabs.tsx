@@ -53,73 +53,64 @@ const nepsolFaqs = [
 
 export default function FaqTabs() {
   const [activeTab, setActiveTab] = useState<"xelate" | "nepsol">("xelate");
+  const tabs = [
+    { id: "xelate" as const, label: "Xelate (Capsules)" },
+    { id: "nepsol" as const, label: "Nepsol (Sachets)" },
+  ];
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = activeTab === "xelate" ? "nepsol" : "xelate";
+      setActiveTab(next);
+      document.getElementById(`faq-tab-${next}`)?.focus();
+    }
+  };
 
   return (
     <div>
-      {/* Tab switcher */}
-      <div
-        className="flex rounded-2xl p-1.5 mb-6 gap-1.5 border bg-white/60"
-        style={{ borderColor: "rgba(0,0,0,0.08)" }}
-      >
-        <button
-          onClick={() => setActiveTab("xelate")}
-          className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${
-            activeTab === "xelate" ? "shadow-sm" : "hover:text-stone-900"
-          }`}
-          style={{
-            backgroundColor: activeTab === "xelate" ? "white" : "transparent",
-            color:
-              activeTab === "xelate"
-                ? "var(--xelate-red)"
-                : "var(--text-muted)",
-          }}
-        >
-          Xelate (Capsules)
-        </button>
-        <button
-          onClick={() => setActiveTab("nepsol")}
-          className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${
-            activeTab === "nepsol" ? "shadow-sm" : "hover:text-stone-900"
-          }`}
-          style={{
-            backgroundColor: activeTab === "nepsol" ? "white" : "transparent",
-            color:
-              activeTab === "nepsol"
-                ? "var(--nepsol-forest)"
-                : "var(--text-muted)",
-          }}
-        >
-          Nepsol (Sachets)
-        </button>
+      <div role="tablist" aria-label="Product" className="grid grid-cols-2 border-b border-[rgba(14,31,26,0.18)]">
+        {tabs.map((t) => {
+          const selected = activeTab === t.id;
+          return (
+            <button
+              key={t.id}
+              id={`faq-tab-${t.id}`}
+              role="tab"
+              type="button"
+              aria-selected={selected}
+              aria-controls={`faq-panel-${t.id}`}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => setActiveTab(t.id)}
+              onKeyDown={onKeyDown}
+              className={`relative -mb-px py-4 text-left font-display text-base font-semibold tracking-[-0.015em] transition-colors sm:text-lg ${
+                selected ? "text-ink" : "text-muted hover:text-ink"
+              }`}
+            >
+              {t.label}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 bottom-0 h-[2px] transition-colors ${selected ? "bg-forest" : "bg-transparent"}`}
+              />
+            </button>
+          );
+        })}
       </div>
 
-      {/* Tab content */}
-      {activeTab === "xelate" && (
-        <div className="bloom-xelate rounded-3xl overflow-hidden">
-          <div
-            className="glass-card p-6 sm:p-8 relative z-10"
-            style={{ border: "1px solid rgba(156,43,58,0.15)" }}
-          >
-            <FaqAccordion items={xelateFaqs} accentColor="var(--xelate-red)" />
-          </div>
-        </div>
-      )}
-      {activeTab === "nepsol" && (
-        <div className="bloom-nepsol rounded-3xl overflow-hidden">
-          <div
-            className="glass-card p-6 sm:p-8 relative z-10"
-            style={{ border: "1px solid rgba(43,158,82,0.15)" }}
-          >
-            <FaqAccordion items={nepsolFaqs} accentColor="var(--nepsol-green)" />
-          </div>
-        </div>
-      )}
+      <div
+        role="tabpanel"
+        id={`faq-panel-${activeTab}`}
+        aria-labelledby={`faq-tab-${activeTab}`}
+        className="mt-2"
+      >
+        <FaqAccordion
+          key={activeTab}
+          items={activeTab === "xelate" ? xelateFaqs : nepsolFaqs}
+        />
+      </div>
 
       {/* Disclaimer */}
-      <p
-        className="mt-8 text-xs text-center leading-relaxed"
-        style={{ color: "var(--text-muted-light)" }}
-      >
+      <p className="mt-10 text-sm leading-relaxed text-muted">
         Consult your physician before starting any new supplement or treatment.
       </p>
     </div>

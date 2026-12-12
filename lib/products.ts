@@ -1,0 +1,25 @@
+import type { ProductVariant } from "@/components/OrderForm";
+
+// ─────────────────────────────────────────────────────────────────
+// XELATE VARIANT PRICING — single source of truth for this product
+// Update prices here; they propagate to the form, WhatsApp message,
+// the home page and all totals automatically.
+// ─────────────────────────────────────────────────────────────────
+export const xelateVariants: ProductVariant[] = [
+  { id: "xelate-30", label: "30 Capsules", pricePerUnit: 1050 },
+  { id: "xelate-75", label: "75 Capsules", pricePerUnit: 2500 },
+];
+
+/** Nepsol price exactly as it appears on the site */
+export const nepsolPrice = "560/-";
+
+/**
+ * Nepsol ships as one pack (10 sachets, 560/-). Passing it to the order
+ * form as a single variant means the form shows the real price and total
+ * and puts them in the WhatsApp message, instead of "[PRICE — Coming Soon]".
+ */
+export const nepsolVariants: ProductVariant[] = [
+  { id: "nepsol-10", label: "10 Sachets", pricePerUnit: 560 },
+];
+
+export const formatRs = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
