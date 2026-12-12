@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import Logo from "@/components/Logo";
-import { supportPhone, whatsappUrl } from "@/lib/products";
+import { supportPhone, whatsappUrl, officeAddress } from "@/lib/products";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -74,7 +74,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-sage" aria-hidden="true" />
-                <span>[Distribution / Office address — placeholder]</span>
+                <address className="not-italic">{officeAddress}</address>
               </li>
             </ul>
 

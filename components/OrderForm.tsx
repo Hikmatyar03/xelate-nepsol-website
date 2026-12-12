@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Minus, Plus, MessageSquare } from "lucide-react";
-import { whatsappUrl } from "@/lib/products";
+import { Check, Minus, Plus, MessageSquare, Mail } from "lucide-react";
+import { whatsappUrl, supportEmail, maxOrderQuantity } from "@/lib/products";
 
 // ─────────────────────────────────────────────
 // Product variant definition
@@ -44,6 +44,8 @@ export default function OrderForm({
   const [quantity, setQuantity] = useState(1);
   const [form, setForm] = useState({ name: "", phone: "", address: "" });
   const [submitted, setSubmitted] = useState(false);
+  // Shown when someone tries to go above the online order limit
+  const [showBulkNotice, setShowBulkNotice] = useState(false);
 
   // ── Derived values ──────────────────────────
   // The effective product label used in the WhatsApp message
@@ -72,11 +74,31 @@ export default function OrderForm({
     );
   };
 
+  const increaseQuantity = () => {
+    if (quantity >= maxOrderQuantity) {
+      setShowBulkNotice(true);
+      return;
+    }
+    setQuantity(quantity + 1);
+  };
+
+  const decreaseQuantity = () => {
+    setQuantity(Math.max(1, quantity - 1));
+    setShowBulkNotice(false);
+  };
+
+  const bulkEnquiryText = `Hello! I would like to order more than ${maxOrderQuantity} packs of ${effectiveProductLabel}. Please share the details.`;
+  const bulkWhatsappUrl = `${whatsappUrl}?text=${encodeURIComponent(bulkEnquiryText)}`;
+  const bulkEmailUrl = supportEmail
+    ? `mailto:${supportEmail}?subject=${encodeURIComponent(`Bulk order enquiry: ${effectiveProductLabel}`)}&body=${encodeURIComponent(bulkEnquiryText)}`
+    : null;
+
   const handleCOD = (e: React.FormEvent) => {
     e.preventDefault();
     // Guard: variant must be selected when variants are defined
     if (hasVariants && !selectedVariant) return;
     if (!form.name || !form.phone || !form.address) return;
+    if (quantity > maxOrderQuantity) return;
     const waUrl = `${whatsappUrl}?text=${buildWhatsAppMessage()}`;
     window.open(waUrl, "_blank");
     setSubmitted(true);
@@ -164,7 +186,7 @@ export default function OrderForm({
           >
             <button
               type="button"
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              onClick={decreaseQuantity}
               className="flex h-12 w-12 items-center justify-center text-ink transition-colors hover:bg-mist disabled:opacity-40"
               aria-label="Decrease quantity"
               disabled={quantity <= 1}
@@ -179,9 +201,12 @@ export default function OrderForm({
             </span>
             <button
               type="button"
-              onClick={() => setQuantity((q) => q + 1)}
-              className="flex h-12 w-12 items-center justify-center text-ink transition-colors hover:bg-mist"
+              onClick={increaseQuantity}
+              className={`flex h-12 w-12 items-center justify-center text-ink transition-colors hover:bg-mist ${
+                quantity >= maxOrderQuantity ? "opacity-40" : ""
+              }`}
               aria-label="Increase quantity"
+              aria-describedby={showBulkNotice ? "bulk-notice" : undefined}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -190,6 +215,39 @@ export default function OrderForm({
             ×&nbsp;{productLine}
           </span>
         </div>
+        <p className="mt-2 text-xs text-muted">Maximum {maxOrderQuantity} packs per online order.</p>
+
+        {showBulkNotice && (
+          <div
+            id="bulk-notice"
+            role="alert"
+            className="mt-4 border-l-2 border-forest bg-mist px-4 py-4 sm:px-5"
+          >
+            <p className="text-sm font-semibold text-ink">
+              Online orders are limited to {maxOrderQuantity} packs.
+            </p>
+            <p className="mt-1 text-sm text-ink/80">
+              For more than {maxOrderQuantity} packs, send us an enquiry and our team will confirm your order.
+            </p>
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <a
+                href={bulkWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary !min-h-11 !text-sm"
+              >
+                <MessageSquare aria-hidden="true" />
+                <span>Enquire on WhatsApp</span>
+              </a>
+              {bulkEmailUrl && (
+                <a href={bulkEmailUrl} className="btn btn-outline !min-h-11 !text-sm">
+                  <Mail aria-hidden="true" />
+                  <span>Enquire by Email</span>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ── PRICE SUMMARY ROW ── */}
