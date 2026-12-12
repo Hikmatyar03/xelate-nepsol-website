@@ -319,10 +319,6 @@
     background: var(--mist);
     overflow: hidden;
   }
-  .product-shot {
-    filter: drop-shadow(0 28px 24px rgba(12, 43, 37, 0.18))
-      drop-shadow(0 6px 6px rgba(12, 43, 37, 0.12));
-  }
 
   /* Sub-nav link used on product pages */
   .subnav-link {
@@ -360,14 +356,14 @@
 
 /* =============================================================
    MOTION
-   Everything below only runs when the visitor has not asked for
-   reduced motion. Scroll reveals use CSS scroll-driven animation,
-   so content is never hidden when JS is slow or unsupported.
+   Kept deliberately small: a one-time entrance on the opening
+   headline, and nothing tied to scrolling. Only runs when the
+   visitor has not asked for reduced motion.
    ============================================================= */
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -386,15 +382,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .enter {
-    animation: rise-in 800ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 80ms);
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
+    animation: rise-in 520ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
   }
 }

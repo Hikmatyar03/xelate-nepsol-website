@@ -57,9 +57,10 @@ const products = [
     format: "Capsules · 30/75 per bottle",
     tagline: "Advanced Kidney Health Support",
     desc: "Enriched with essential nutrients to support kidney health and general well-being. A full month of consistent daily support in every bottle.",
-    image: "/images/xelate-cutout.webp",
-    imageW: 485,
-    imageH: 867,
+    image: "/images/xelate-shot.webp",
+    imageW: 657,
+    imageH: 1039,
+    thumb: "/images/xelate-cutout.webp",
     alt: "Xelate kidney health capsules bottle",
     href: "/xelate",
     buyHref: "/xelate#buy",
@@ -71,9 +72,10 @@ const products = [
     format: "Sachets · 10 per carton",
     tagline: "Effective in Relief from Kidney Stone",
     desc: "A DRAP-registered herbal sachet formula with 8 active ingredients clinically indicated for kidney stone conditions, UTI relief, and urinary tract health.",
-    image: "/images/nepsol-pack.webp",
-    imageW: 801,
-    imageH: 1090,
+    image: "/images/nepsol-shot.webp",
+    imageW: 1019,
+    imageH: 1308,
+    thumb: "/images/nepsol-pack.webp",
     alt: "Nepsol kidney stone relief sachets carton",
     href: "/nepsol",
     buyHref: "/nepsol#buy",
@@ -115,19 +117,23 @@ export default function HomePage() {
           className="on-dark relative overflow-hidden bg-night text-paper"
         >
           {/* Film: in-flow on mobile, anchored right on desktop */}
-          <div
-            className="relative aspect-video w-full lg:absolute lg:right-0 lg:top-1/2 lg:aspect-video lg:w-[64%] lg:-translate-y-1/2"
-            style={{
-              WebkitMaskImage:
-                "linear-gradient(to bottom, #000 70%, transparent 100%)",
-              maskImage: "linear-gradient(to bottom, #000 70%, transparent 100%)",
-            }}
-          >
+          {/* The edge fades are plain gradient layers on top of the film.
+              (Masking the video itself forced the browser to re-composite
+              every frame, which made scrolling stutter.) */}
+          <div className="relative aspect-video w-full lg:absolute lg:right-0 lg:top-1/2 lg:w-[64%] lg:-translate-y-1/2">
+            <HeroFilm className="!absolute inset-0" />
             <div
-              className="absolute inset-0 lg:[mask-composite:intersect] lg:[-webkit-mask-composite:source-in] lg:[mask-image:linear-gradient(to_right,transparent_0%,#000_24%),linear-gradient(to_bottom,transparent_0%,#000_14%,#000_86%,transparent_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,#000_24%),linear-gradient(to_bottom,transparent_0%,#000_14%,#000_86%,transparent_100%)]"
-            >
-              <HeroFilm className="h-full w-full" />
-            </div>
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 hidden h-[16%] bg-gradient-to-b from-night to-transparent lg:block"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-[26%] bg-gradient-to-r from-night to-transparent lg:block"
+            />
           </div>
 
           <div className="shell relative flex items-center pb-14 pt-2 sm:pb-16 lg:min-h-[max(40vw,calc(100dvh-var(--nav-h)-96px))] lg:py-20">
@@ -190,7 +196,7 @@ export default function HomePage() {
             ============================================ */}
         <section aria-labelledby="products-title" className="bg-paper py-20 sm:py-28 lg:py-32">
           <div className="shell">
-            <div className="reveal max-w-2xl">
+            <div className="max-w-2xl">
               <p className="label">Our Product Line</p>
               <h2 id="products-title" className="display-l mt-4">
                 Meet the Products
@@ -202,7 +208,7 @@ export default function HomePage() {
                 <article
                   key={p.key}
                   aria-labelledby={`${p.key}-name`}
-                  className={`reveal ${i === 1 ? "md:mt-24 lg:mt-32" : ""}`}
+                  className={`${i === 1 ? "md:mt-24 lg:mt-32" : ""}`}
                 >
                   <Link
                     href={p.href}
@@ -216,7 +222,7 @@ export default function HomePage() {
                       width={p.imageW}
                       height={p.imageH}
                       sizes="(min-width: 768px) 30vw, 70vw"
-                      className="product-shot h-[68%] w-auto object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:-translate-y-2"
+                      className="h-[82%] w-auto object-contain transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-1.5"
                     />
                   </Link>
 
@@ -257,7 +263,7 @@ export default function HomePage() {
         <section aria-labelledby="why-title" className="bg-mist py-20 sm:py-28 lg:py-32">
           <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-5">
-              <div className="reveal lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
+              <div className="lg:sticky lg:top-[calc(var(--nav-h)+48px)]">
                 <p className="label">Essential Health</p>
                 <h2 id="why-title" className="display-l mt-4 max-w-md">
                   Why Kidney Health Matters
@@ -272,7 +278,7 @@ export default function HomePage() {
               {statCards.map((card) => (
                 <li
                   key={card.unit}
-                  className="reveal grid grid-cols-1 gap-4 border-t border-[rgba(14,31,26,0.18)] py-9 sm:grid-cols-[15rem_1fr] sm:gap-10 lg:py-11"
+                  className="grid grid-cols-1 gap-4 border-t border-[rgba(14,31,26,0.18)] py-9 sm:grid-cols-[15rem_1fr] sm:gap-10 lg:py-11"
                 >
                   <div>
                     <p className="whitespace-nowrap font-display text-6xl font-semibold leading-none tracking-[-0.04em] text-forest tabular lg:text-7xl">
@@ -295,13 +301,13 @@ export default function HomePage() {
         <section aria-labelledby="faq-title" className="bg-paper py-20 sm:py-28">
           <div className="shell">
             <div className="mx-auto max-w-3xl">
-              <div className="reveal">
+              <div >
                 <p className="label">Quick Answers</p>
                 <h2 id="faq-title" className="display-l mt-4">
                   Frequently Asked Questions
                 </h2>
               </div>
-              <div className="reveal mt-10">
+              <div className="mt-10">
                 <FaqAccordion items={faqTeaser} />
               </div>
               <div className="mt-10">
@@ -331,7 +337,7 @@ export default function HomePage() {
               >
                 <div className="relative h-28 w-20 flex-shrink-0 sm:h-36 sm:w-24">
                   <Image
-                    src={p.image}
+                    src={p.thumb}
                     alt=""
                     fill
                     sizes="96px"

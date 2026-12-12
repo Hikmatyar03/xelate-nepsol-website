@@ -33,12 +33,15 @@ export default function ProductSubNav() {
 
   // Keep the active tab in view on narrow screens
   useEffect(() => {
-    const el = scroller.current?.querySelector<HTMLElement>('[aria-current="true"]');
-    el?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    // Only scrolls the tab strip sideways; never moves the page.
+    const box = scroller.current;
+    const el = box?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!box || !el || box.scrollWidth <= box.clientWidth) return;
+    box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2 });
   }, [active]);
 
   return (
-    <div className="sticky top-[var(--nav-h)] z-40 border-b border-line bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/85">
+    <div className="sticky top-[var(--nav-h)] z-40 border-b border-line bg-paper">
       <div
         ref={scroller}
         className="shell flex items-center gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

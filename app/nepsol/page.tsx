@@ -148,13 +148,13 @@ export default function NepsolPage() {
             <div className="order-1 lg:order-2 lg:col-span-6">
               <div className="stage flex aspect-[5/4] items-center justify-center sm:aspect-[4/3] lg:aspect-[5/6]">
                 <Image
-                  src="/images/nepsol-pack.webp"
+                  src="/images/nepsol-shot.webp"
                   alt="Nepsol Kidney Stone Relief Sachets — 10 Sachets per carton"
-                  width={801}
-                  height={1090}
+                  width={1019}
+                  height={1308}
                   preload
                   sizes="(min-width: 1024px) 28vw, 50vw"
-                  className="product-shot h-[76%] w-auto object-contain"
+                  className="h-[90%] w-auto object-contain"
                 />
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function NepsolPage() {
             ============================================ */}
         <section id="benefits" aria-labelledby="pillars-title" className="border-t border-line bg-paper py-20 sm:py-28">
           <div className="shell">
-            <div className="reveal max-w-2xl">
+            <div className="max-w-2xl">
               <p className="label">Targeted Actions</p>
               <h2 id="pillars-title" className="display-l mt-4">
                 Four Pillars of Nepsol
@@ -175,7 +175,7 @@ export default function NepsolPage() {
 
             <div className="mt-14 grid grid-cols-1 gap-x-16 md:grid-cols-2">
               {benefitPillars.map((pillar, i) => (
-                <article key={pillar.title} className="reveal border-t border-[rgba(14,31,26,0.18)] py-9">
+                <article key={pillar.title} className="border-t border-[rgba(14,31,26,0.18)] py-9">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted tabular">
                     Pillar 0{i + 1}
                   </p>
@@ -201,7 +201,7 @@ export default function NepsolPage() {
             ============================================ */}
         <section id="ingredients" aria-labelledby="ingredients-title" className="bg-mist py-20 sm:py-28">
           <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="reveal lg:col-span-5">
+            <div className="lg:col-span-5">
               <p className="label">Active Formula</p>
               <h2 id="ingredients-title" className="display-l mt-4">
                 Each Sachet Contains
@@ -211,7 +211,7 @@ export default function NepsolPage() {
               </p>
             </div>
 
-            <div className="reveal lg:col-span-7">
+            <div className="lg:col-span-7">
               <div className="border-2 border-ink bg-white px-5 pb-5 pt-2 text-ink sm:px-7 sm:pb-6">
                 <div className="flex items-center justify-between border-b-[6px] border-ink py-3">
                   <span className="text-xs font-bold uppercase tracking-[0.08em]">
@@ -240,7 +240,7 @@ export default function NepsolPage() {
             ============================================ */}
         <section aria-labelledby="indicated-title" className="on-dark bg-forest py-20 text-paper sm:py-24">
           <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="reveal lg:col-span-5">
+            <div className="lg:col-span-5">
               <h2 id="indicated-title" className="display-l text-paper">
                 Clinically Indicated For
               </h2>
@@ -251,7 +251,7 @@ export default function NepsolPage() {
                 {indicatedConditions.map((condition, i) => (
                   <li
                     key={condition}
-                    className="reveal grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-t border-[var(--line-dark)] py-6 last:border-b"
+                    className="grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-t border-[var(--line-dark)] py-6 last:border-b"
                   >
                     <span className="font-display text-lg font-semibold text-sage-soft tabular" aria-hidden="true">
                       {i + 1}
@@ -274,7 +274,7 @@ export default function NepsolPage() {
             ============================================ */}
         <section id="how-to-use" aria-labelledby="dosage-title" className="bg-paper py-20 sm:py-28">
           <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="reveal lg:col-span-4">
+            <div className="lg:col-span-4">
               <p className="label">Directions</p>
               <h2 id="dosage-title" className="display-l mt-4">
                 Dosage & Directions
@@ -284,7 +284,7 @@ export default function NepsolPage() {
             <div className="lg:col-span-8">
               <ol className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12">
                 {steps.map((s) => (
-                  <li key={s.step} className="reveal">
+                  <li key={s.step} >
                     <p className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] text-sage tabular" aria-hidden="true">
                       {s.step}
                     </p>
@@ -326,12 +326,12 @@ export default function NepsolPage() {
                 </p>
                 <div className="mt-10 hidden h-64 w-44 lg:block">
                   <Image
-                    src="/images/nepsol-pack.webp"
+                    src="/images/nepsol-shot.webp"
                     alt=""
-                    width={801}
-                    height={1090}
+                    width={1019}
+                    height={1308}
                     sizes="176px"
-                    className="product-shot h-full w-auto object-contain"
+                    className="h-full w-auto object-contain"
                   />
                 </div>
               </div>
@@ -356,7 +356,7 @@ export default function NepsolPage() {
         <section id="faq" aria-labelledby="nfaq-title" className="bg-paper py-20 sm:py-28">
           <div className="shell">
             <div className="mx-auto max-w-3xl">
-              <div className="reveal">
+              <div >
                 <p className="label">Questions</p>
                 <h2 id="nfaq-title" className="display-l mt-4">
                   Nepsol FAQ
