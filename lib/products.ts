@@ -22,4 +22,10 @@ export const nepsolVariants: ProductVariant[] = [
   { id: "nepsol-10", label: "10 Sachets", pricePerUnit: 560 },
 ];
 
+/** Customer support / orders line */
+export const supportPhone = "03375101054";
+/** Same number in international form for WhatsApp links (Pakistan +92) */
+export const whatsappNumber = "923375101054";
+export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+
 export const formatRs = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
