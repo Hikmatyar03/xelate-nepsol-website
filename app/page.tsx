@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import HeroFilm from "@/components/HeroFilm";
+import Reviews from "@/components/Reviews";
 import { xelateVariants, nepsolPrice, formatRs } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -299,6 +300,8 @@ export default function HomePage() {
             </ul>
           </div>
         </section>
+
+        <Reviews />
 
         {/* ============================================
             FAQ TEASER

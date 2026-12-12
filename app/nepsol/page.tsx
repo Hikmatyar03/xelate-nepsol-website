@@ -8,6 +8,8 @@ import OrderForm from "@/components/OrderForm";
 import { nepsolFaq } from "@/lib/faqs";
 import JsonLd from "@/components/JsonLd";
 import { nepsolProductLd, faqPageLd } from "@/lib/structured-data";
+import DeliveryReturns from "@/components/DeliveryReturns";
+import Reviews from "@/components/Reviews";
 import ProductSubNav from "@/components/ProductSubNav";
 import MobileBuyBar from "@/components/MobileBuyBar";
 import { nepsolPrice, nepsolVariants } from "@/lib/products";
@@ -301,6 +303,7 @@ export default function NepsolPage() {
                 <p className="mt-4 text-base text-muted">
                   Cash on Delivery · Direct order confirmation via WhatsApp
                 </p>
+                <DeliveryReturns className="mt-8 max-w-md" />
                 <div className="mt-10 hidden h-64 w-44 lg:block">
                   <Image
                     src="/images/nepsol-shot.webp"
@@ -326,6 +329,8 @@ export default function NepsolPage() {
             </div>
           </div>
         </section>
+
+        <Reviews product="nepsol" />
 
         {/* ============================================
             FAQ

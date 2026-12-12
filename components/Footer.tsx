@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import Logo from "@/components/Logo";
 import { supportPhone, whatsappUrl, officeAddress } from "@/lib/products";
 import { supportEmail } from "@/lib/site-facts";
+import { hasShippingInfo } from "@/lib/trust";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -11,6 +12,8 @@ const quickLinks = [
   { label: "Frequently Asked Questions", href: "/faq" },
   { label: "Order Xelate", href: "/xelate#buy" },
   { label: "Order Nepsol", href: "/nepsol#buy" },
+  // Appears once lib/trust.ts has delivery or returns facts
+  ...(hasShippingInfo ? [{ label: "Shipping & Returns", href: "/shipping-returns" }] : []),
 ];
 
 export default function Footer() {

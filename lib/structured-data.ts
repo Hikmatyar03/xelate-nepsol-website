@@ -15,6 +15,7 @@ import {
 import { supportEmail } from "@/lib/site-facts";
 import type { ProductVariant } from "@/components/OrderForm";
 import type { FaqItem } from "@/lib/faqs";
+import { reviewsFor, type Review } from "@/lib/trust";
 
 /** 03375101054 -> +923375101054 */
 const intlPhone = (local: string) => `+92${local.replace(/^0/, "")}`;
@@ -45,6 +46,7 @@ export function organizationLd() {
 }
 
 interface ProductLdInput {
+  key: Review["product"];
   name: string;
   path: string;
   image: string;
@@ -52,7 +54,7 @@ interface ProductLdInput {
   variants: ProductVariant[];
 }
 
-export function productLd({ name, path, image, description, variants }: ProductLdInput) {
+export function productLd({ key, name, path, image, description, variants }: ProductLdInput) {
   const url = absoluteUrl(path);
   const offers = variants.map((v) => ({
     "@type": "Offer",
@@ -74,11 +76,35 @@ export function productLd({ name, path, image, description, variants }: ProductL
     url,
     brand: { "@type": "Brand", name: companyName },
     offers: offers.length === 1 ? offers[0] : offers,
+    // Only real reviews from lib/trust.ts; nothing is added while it's empty
+    ...reviewLd(reviewsFor(key)),
+  };
+}
+
+function reviewLd(list: Review[]) {
+  if (list.length === 0) return {};
+  const avg = list.reduce((s, r) => s + r.rating, 0) / list.length;
+  return {
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: avg.toFixed(1),
+      reviewCount: list.length,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: list.map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.name },
+      datePublished: r.date,
+      reviewBody: r.text,
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+    })),
   };
 }
 
 export const xelateProductLd = () =>
   productLd({
+    key: "xelate",
     name: "Xelate",
     path: "/xelate",
     image: "/images/xelate-shot.webp",
@@ -88,6 +114,7 @@ export const xelateProductLd = () =>
 
 export const nepsolProductLd = () =>
   productLd({
+    key: "nepsol",
     name: "Nepsol",
     path: "/nepsol",
     image: "/images/nepsol-shot.webp",
