@@ -302,7 +302,7 @@ export default function NepsolPage() {
                 <div className="mt-10 hidden h-64 w-44 lg:block">
                   <Image
                     src="/images/nepsol-shot.webp"
-                    alt=""
+                    alt="Nepsol carton, 10 sachets"
                     width={1019}
                     height={1308}
                     sizes="176px"

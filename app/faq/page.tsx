@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
     "Frequently asked questions about Xelate kidney health capsules and Nepsol kidney stone relief sachets — ingredients, usage, dosage, shipping, and more.",
+  alternates: { canonical: "/faq" },
 };
 
 const generalFaqs = [

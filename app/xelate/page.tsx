@@ -229,7 +229,7 @@ export default function XelatePage() {
                 <div className="mt-10 hidden h-64 w-40 lg:block">
                   <Image
                     src="/images/xelate-shot.webp"
-                    alt=""
+                    alt="Xelate bottle, 30 capsules"
                     width={657}
                     height={1039}
                     sizes="160px"
