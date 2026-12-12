@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import Logo from "@/components/Logo";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -13,15 +14,13 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const reduce = useReducedMotion();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  // "Buy Now" goes to the order form of the product being viewed,
+  // and to Xelate everywhere else (unchanged default).
+  const buyHref = pathname.startsWith("/nepsol") ? "/nepsol#buy" : "/xelate#buy";
 
   useEffect(() => {
     // Close mobile drawer on route change
@@ -29,158 +28,122 @@ export default function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [mobileOpen]);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "glass-nav-scrolled" : "glass-nav"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Wordmark */}
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="flex items-center">
-                <span
-                  className="font-display font-semibold text-xl tracking-tight"
-                  style={{ color: "var(--xelate-red)" }}
-                >
-                  Xelate
-                </span>
-                <span className="mx-2.5 h-4 w-px bg-stone-300 inline-block" />
-                <span
-                  className="font-display font-semibold text-xl tracking-tight"
-                  style={{ color: "var(--nepsol-green)" }}
-                >
-                  Nepsol
-                </span>
-              </div>
-            </Link>
+      <header className="sticky top-0 z-50 bg-night text-paper border-b border-[var(--line-dark)]">
+        <div className="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
+          <Link href="/" className="flex items-center py-2" aria-label="Rise Biosciences, home">
+            <Logo className="h-7 sm:h-8 text-paper" />
+          </Link>
 
-            {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary" className="hidden md:block">
+            <ul className="flex items-center gap-1">
               {navLinks.map((link) => {
-                const isActive =
-                  link.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(link.href);
+                const active = isActive(link.href);
                 return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                      isActive
-                        ? "bg-white/70 text-[var(--text-primary)] shadow-sm"
-                        : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/40"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative inline-flex h-[var(--nav-h)] items-center px-4 text-sm font-medium transition-colors duration-150 ${
+                        active ? "text-paper" : "text-paper/65 hover:text-paper"
+                      }`}
+                    >
+                      {link.label}
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-4 bottom-0 h-[2px] bg-sage"
+                        />
+                      )}
+                    </Link>
+                  </li>
                 );
               })}
-            </nav>
+            </ul>
+          </nav>
 
-            {/* Buy Now pill */}
-            <div className="hidden md:flex items-center gap-3">
-              <Link
-                href="/xelate#buy"
-                className="px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 hover:scale-105 active:scale-95 shadow-sm"
-                style={{
-                  backgroundColor: "var(--nepsol-forest)",
-                }}
-              >
-                Buy Now
-              </Link>
-            </div>
+          <div className="flex items-center gap-2">
+            <Link href={buyHref} className="btn btn-light hidden md:inline-flex !min-h-10 !px-5 !text-sm">
+              Buy Now
+            </Link>
 
-            {/* Mobile hamburger */}
             <button
-              onClick={() => setMobileOpen(!mobileOpen)}
+              type="button"
+              onClick={() => setMobileOpen((o) => !o)}
               aria-label="Toggle mobile menu"
-              className="md:hidden p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-white/50 transition-all"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              className="md:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center text-paper"
             >
               <span className="sr-only">Menu</span>
-              <div className="w-5 flex flex-col gap-1.5">
+              <span className="relative block h-3 w-5" aria-hidden="true">
                 <span
-                  className={`block h-0.5 bg-current rounded transition-all duration-300 origin-center ${
-                    mobileOpen ? "rotate-45 translate-y-2" : ""
+                  className={`absolute left-0 right-0 h-[1.5px] bg-current transition-transform duration-300 ${
+                    mobileOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
                   }`}
                 />
                 <span
-                  className={`block h-0.5 bg-current rounded transition-all duration-300 ${
-                    mobileOpen ? "opacity-0" : ""
+                  className={`absolute left-0 right-0 h-[1.5px] bg-current transition-transform duration-300 ${
+                    mobileOpen ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"
                   }`}
                 />
-                <span
-                  className={`block h-0.5 bg-current rounded transition-all duration-300 origin-center ${
-                    mobileOpen ? "-rotate-45 -translate-y-2" : ""
-                  }`}
-                />
-              </div>
+              </span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-black/20 z-40 md:hidden"
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-72 z-50 md:hidden glass-panel-heavy flex flex-col"
-            >
-              <div className="p-6 flex flex-col gap-2 mt-16">
+          <motion.div
+            id="mobile-menu"
+            key="mobile-menu"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-50 flex flex-col bg-night text-paper md:hidden"
+          >
+            <nav aria-label="Mobile" className="shell flex flex-1 flex-col pt-4">
+              <ul className="border-t border-[var(--line-dark)]">
                 {navLinks.map((link) => {
-                  const isActive =
-                    link.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(link.href);
+                  const active = isActive(link.href);
                   return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`px-4 py-3 rounded-xl text-base font-medium transition-all duration-200 ${
-                        isActive
-                          ? "bg-white/70 text-[var(--text-primary)] shadow-sm"
-                          : "text-[var(--text-muted)] hover:bg-white/50 hover:text-[var(--text-primary)]"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
+                    <li key={link.href} className="border-b border-[var(--line-dark)]">
+                      <Link
+                        href={link.href}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex h-16 items-center font-display text-2xl font-semibold tracking-tight ${
+                          active ? "text-paper" : "text-paper/70"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
                   );
                 })}
-                <div className="mt-4 pt-4 border-t border-white/30">
-                  <Link
-                    href="/xelate#buy"
-                    className="block text-center px-5 py-3 rounded-full text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 shadow-sm"
-                    style={{
-                      backgroundColor: "var(--nepsol-forest)",
-                    }}
-                  >
-                    Buy Now
-                  </Link>
-                </div>
+              </ul>
+              <div className="mt-auto pb-8 pt-6">
+                <Link href={buyHref} className="btn btn-light w-full">
+                  Buy Now
+                </Link>
               </div>
-            </motion.div>
-          </>
+            </nav>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

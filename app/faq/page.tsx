@@ -29,57 +29,43 @@ export default function FaqPage() {
     <>
       <Navbar />
 
-      <main
-        className="min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8 bloom-sage"
-        style={{ backgroundColor: "var(--bg-canvas)" }}
-      >
-        <div className="max-w-3xl mx-auto relative z-10">
-          {/* Header */}
-          <div className="text-center mb-14">
-            <p
-              className="pill mb-3 mx-auto"
-              style={{
-                color: "var(--text-muted)",
-                backgroundColor: "rgba(22,33,28,0.06)",
-              }}
-            >
-              Help & Information
-            </p>
-            <h1
-              className="text-4xl md:text-5xl font-display font-semibold tracking-tight"
-              style={{ color: "var(--text-primary)" }}
-            >
-              Frequently Asked Questions
-            </h1>
-            <p
-              className="mt-4 text-base sm:text-lg max-w-xl mx-auto"
-              style={{ color: "var(--text-muted)" }}
-            >
-              Everything you need to know about Xelate daily support, Nepsol stone relief, and your order.
-            </p>
-          </div>
-
-          {/* General FAQs */}
-          <div className="mb-14">
-            <h2
-              className="text-xs font-bold uppercase tracking-widest mb-5 text-stone-600"
-            >
-              General — Shipping, Returns & Orders
-            </h2>
-            <div className="glass-card p-6 sm:p-8">
-              <FaqAccordion items={generalFaqs} accentColor="var(--text-primary)" />
+      <main id="main" className="bg-paper">
+        <header className="border-b border-line">
+          <div className="shell py-16 sm:py-20 lg:py-24">
+            <div className="max-w-3xl">
+              <p className="label enter" style={{ ["--i" as string]: 0 }}>Help & Information</p>
+              <h1 className="display-xl enter mt-5" style={{ ["--i" as string]: 1 }}>
+                Frequently Asked Questions
+              </h1>
+              <p className="lede enter mt-6" style={{ ["--i" as string]: 2 }}>
+                Everything you need to know about Xelate daily support, Nepsol stone relief, and your order.
+              </p>
             </div>
           </div>
+        </header>
 
-          {/* Product FAQs — tabbed */}
-          <div>
-            <h2
-              className="text-xs font-bold uppercase tracking-widest mb-5 text-stone-600"
-            >
+        <div className="shell grid grid-cols-1 gap-16 py-16 sm:py-20 lg:grid-cols-12 lg:gap-8">
+          {/* Product FAQs — tabbed (most visitors come for these) */}
+          <section aria-labelledby="product-faq" className="lg:col-span-7">
+            <h2 id="product-faq" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
               Product Inquiries
             </h2>
-            <FaqTabs />
-          </div>
+            <div className="mt-5">
+              <FaqTabs />
+            </div>
+          </section>
+
+          {/* General FAQs */}
+          <section aria-labelledby="general-faq" className="lg:col-span-4 lg:col-start-9">
+            <div className="lg:sticky lg:top-[calc(var(--nav-h)+40px)]">
+              <h2 id="general-faq" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                General — Shipping, Returns & Orders
+              </h2>
+              <div className="mt-5">
+                <FaqAccordion items={generalFaqs} />
+              </div>
+            </div>
+          </section>
         </div>
       </main>
 
