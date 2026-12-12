@@ -28,9 +28,7 @@ export const supportPhone = "03375101054";
 export const whatsappNumber = "923375101054";
 export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
-/** Support email. Leave empty until the real address is confirmed;
- *  the email option in the bulk-order notice appears once it is set. */
-export const supportEmail = "";
+// Support email lives in lib/site-facts.ts with the other unconfirmed facts.
 
 /** Office / distribution address */
 export const officeAddress = "Plot # 38/B Gadap Town District Malir, Karachi";

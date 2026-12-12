@@ -12,6 +12,7 @@ import {
   xelateDescription,
   nepsolDescription,
 } from "@/lib/products";
+import { supportEmail } from "@/lib/site-facts";
 import type { ProductVariant } from "@/components/OrderForm";
 import type { FaqItem } from "@/lib/faqs";
 
@@ -27,6 +28,7 @@ export function organizationLd() {
     url: absoluteUrl("/"),
     logo: absoluteUrl("/brand/rise-logo.png"),
     telephone: intlPhone(supportPhone),
+    ...(supportEmail ? { email: supportEmail } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: officeAddress,

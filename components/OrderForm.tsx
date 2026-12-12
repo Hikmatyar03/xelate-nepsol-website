@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Check, Minus, Plus, MessageSquare, Mail } from "lucide-react";
-import { whatsappUrl, supportEmail, maxOrderQuantity } from "@/lib/products";
+import { whatsappUrl, maxOrderQuantity } from "@/lib/products";
+import { supportEmail } from "@/lib/site-facts";
 
 // ─────────────────────────────────────────────
 // Product variant definition
