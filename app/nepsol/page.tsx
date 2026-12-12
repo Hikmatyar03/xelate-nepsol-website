@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import OrderForm from "@/components/OrderForm";
 import { nepsolFaq } from "@/lib/faqs";
+import JsonLd from "@/components/JsonLd";
+import { nepsolProductLd, faqPageLd } from "@/lib/structured-data";
 import ProductSubNav from "@/components/ProductSubNav";
 import MobileBuyBar from "@/components/MobileBuyBar";
 import { nepsolPrice, nepsolVariants } from "@/lib/products";
@@ -351,6 +353,8 @@ export default function NepsolPage() {
 
       <Footer />
       <MobileBuyBar />
+      <JsonLd data={nepsolProductLd()} />
+      <JsonLd data={faqPageLd(nepsolFaq)} />
     </>
   );
 }

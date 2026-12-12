@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { organizationLd } from "@/lib/structured-data";
 
 // Self-hosted variable fonts (brand system: Montserrat + Inter).
 // Replaces the render-blocking third-party stylesheet the site used before.
@@ -78,6 +80,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <JsonLd data={organizationLd()} />
       </body>
     </html>
   );

@@ -34,6 +34,18 @@ export const supportEmail = "";
 
 /** Office / distribution address */
 export const officeAddress = "Plot # 38/B Gadap Town District Malir, Karachi";
+/** City and country of the address above (used in structured data) */
+export const officeCity = "Karachi";
+export const officeCountry = "PK";
+
+/** Company that sells both products */
+export const companyName = "Rise Biosciences";
+
+/** Product descriptions as used in page metadata and structured data */
+export const xelateDescription =
+  "Xelate is a 30/75 capsule kidney health supplement enriched with essential nutrients to support kidney health and general well-being.";
+export const nepsolDescription =
+  "Nepsol is a DRAP-registered herbal sachet formula (10 sachets per carton) with 8 active ingredients, A powerful formula for overall renal wellness. Drap En. No: 00636.";
 
 /** Largest quantity that can be ordered online; above this, customers enquire */
 export const maxOrderQuantity = 5;

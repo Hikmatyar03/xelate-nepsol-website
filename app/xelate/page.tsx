@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import FaqAccordion from "@/components/FaqAccordion";
 import OrderForm from "@/components/OrderForm";
 import { xelateFaq } from "@/lib/faqs";
+import JsonLd from "@/components/JsonLd";
+import { xelateProductLd, faqPageLd } from "@/lib/structured-data";
 import ProductSubNav from "@/components/ProductSubNav";
 import MobileBuyBar from "@/components/MobileBuyBar";
 import { xelateVariants, formatRs } from "@/lib/products";
@@ -278,6 +280,8 @@ export default function XelatePage() {
 
       <Footer />
       <MobileBuyBar />
+      <JsonLd data={xelateProductLd()} />
+      <JsonLd data={faqPageLd(xelateFaq)} />
     </>
   );
 }
