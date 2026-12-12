@@ -128,13 +128,13 @@ export default function XelatePage() {
             <div className="order-1 lg:order-2 lg:col-span-6">
               <div className="stage flex aspect-[5/4] items-center justify-center sm:aspect-[4/3] lg:aspect-[5/6]">
                 <Image
-                  src="/images/xelate-cutout.webp"
+                  src="/images/xelate-shot.webp"
                   alt="Xelate Advanced Kidney Health Support — 30 Capsules"
-                  width={485}
-                  height={867}
+                  width={657}
+                  height={1039}
                   preload
                   sizes="(min-width: 1024px) 28vw, 50vw"
-                  className="product-shot h-[78%] w-auto object-contain"
+                  className="h-[92%] w-auto object-contain"
                 />
               </div>
             </div>
@@ -146,7 +146,7 @@ export default function XelatePage() {
             ============================================ */}
         <section id="benefits" aria-labelledby="benefits-title" className="border-t border-line bg-paper py-20 sm:py-28">
           <div className="shell">
-            <div className="reveal max-w-2xl">
+            <div className="max-w-2xl">
               <p className="label">Why Choose Xelate</p>
               <h2 id="benefits-title" className="display-l mt-4">
                 What Xelate Supports
@@ -155,7 +155,7 @@ export default function XelatePage() {
 
             <ol className="mt-14 grid grid-cols-1 gap-x-16 md:grid-cols-2">
               {benefitCards.map((card, i) => (
-                <li key={card.title} className="reveal border-t border-[rgba(14,31,26,0.18)] py-9">
+                <li key={card.title} className="border-t border-[rgba(14,31,26,0.18)] py-9">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted tabular">
                     Benefit 0{i + 1}
                   </p>
@@ -172,7 +172,7 @@ export default function XelatePage() {
             ============================================ */}
         <section id="ingredients" aria-label="Supplement Facts" className="bg-mist py-20 sm:py-28">
           <div className="shell">
-            <div className="reveal mx-auto max-w-xl border-2 border-ink bg-white px-5 pb-5 pt-4 text-ink sm:px-7 sm:pb-6 sm:pt-5">
+            <div className="mx-auto max-w-xl border-2 border-ink bg-white px-5 pb-5 pt-4 text-ink sm:px-7 sm:pb-6 sm:pt-5">
               <p className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">
                 Supplement Facts
               </p>
@@ -206,7 +206,7 @@ export default function XelatePage() {
             ============================================ */}
         <section id="how-to-use" aria-labelledby="howto-title" className="bg-paper py-20 sm:py-28">
           <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="reveal lg:col-span-4">
+            <div className="lg:col-span-4">
               <p className="label">Directions</p>
               <h2 id="howto-title" className="display-l mt-4">
                 How to Use
@@ -216,7 +216,7 @@ export default function XelatePage() {
             <div className="lg:col-span-8">
               <ol className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12">
                 {steps.map((s) => (
-                  <li key={s.step} className="reveal">
+                  <li key={s.step} >
                     <p className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] text-sage tabular" aria-hidden="true">
                       {s.step}
                     </p>
@@ -250,12 +250,12 @@ export default function XelatePage() {
                 </p>
                 <div className="mt-10 hidden h-64 w-40 lg:block">
                   <Image
-                    src="/images/xelate-cutout.webp"
+                    src="/images/xelate-shot.webp"
                     alt=""
-                    width={485}
-                    height={867}
+                    width={657}
+                    height={1039}
                     sizes="160px"
-                    className="product-shot h-full w-auto object-contain"
+                    className="h-full w-auto object-contain"
                   />
                 </div>
               </div>
@@ -280,7 +280,7 @@ export default function XelatePage() {
         <section id="faq" aria-labelledby="xfaq-title" className="bg-paper py-20 sm:py-28">
           <div className="shell">
             <div className="mx-auto max-w-3xl">
-              <div className="reveal">
+              <div >
                 <p className="label">Questions</p>
                 <h2 id="xfaq-title" className="display-l mt-4">
                   Xelate FAQ

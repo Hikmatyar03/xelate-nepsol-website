@@ -16,6 +16,8 @@ export default function HeroFilm({ className = "" }: { className?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [mounted, setMounted] = useState(false);
   const [reduce, setReduce] = useState(false);
+  // Phones and tablets get a 960px film: a quarter of the pixels to decode
+  const [small, setSmall] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   // Read the preference after hydration so the server-rendered still and
@@ -24,6 +26,7 @@ export default function HeroFilm({ className = "" }: { className?: string }) {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setReduce(mq.matches);
+    setSmall(window.innerWidth < 1024);
     setMounted(true);
     const onChange = () => setReduce(mq.matches);
     mq.addEventListener("change", onChange);
@@ -58,12 +61,12 @@ export default function HeroFilm({ className = "" }: { className?: string }) {
           aria-hidden="true"
           tabIndex={-1}
           onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
             playing ? "opacity-100" : "opacity-0"
           }`}
         >
-          <source src="/hero/rise-hero.webm" type="video/webm" />
-          <source src="/hero/rise-hero.mp4" type="video/mp4" />
+          <source src={small ? "/hero/rise-hero-960.webm" : "/hero/rise-hero.webm"} type="video/webm" />
+          <source src={small ? "/hero/rise-hero-960.mp4" : "/hero/rise-hero.mp4"} type="video/mp4" />
         </video>
       )}
     </div>
